@@ -4,6 +4,8 @@ O NFS (Network File System) é um protocolo de sistema de arquivos distribuído 
 
 Neste tutorial, você aprenderá a instalar os softwares necessários para habilitar a funcionalidade NFS no Ubuntu 22.04, configurar um servidor e cliente NFS, e montar o compartilhamento remoto.
 
+## Usando Cabo de Rede
+
 ## Passo 1 — Instalando os Componentes Necessários
 
 ### No Servidor
@@ -98,8 +100,23 @@ Verifique se o compartilhamento foi montado com sucesso:
 df -h
 ```
 
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-01.png)
+
 ## Passo 6 — Testando o Acesso NFS
 
 Para testar o acesso ao compartilhamento, escreva arquivos de diferentes tamanhos nele. Por exemplo, crie arquivos de 1MB, 10MB, 50MB, 100MB, 1GB, 5GB e 10GB para verificar se o acesso está funcionando corretamente.
 
-Esse processo deve assegurar que o NFS esteja configurado e operando conforme esperado, permitindo a você compartilhar e acessar diretórios entre o servidor e o cliente de maneira eficiente.
+Comando exemplo de cópia com status:
+
+
+```bash
+sudo time rsync -avh --info=progress2 --stats arquivo-origem pasta-destino
+```
+
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-02.png)
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-03.png)
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-04.png)
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-05.png)
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-06.png)
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-07.png)
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-08.png)
