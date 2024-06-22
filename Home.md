@@ -62,7 +62,9 @@ Salve e feche o arquivo, e reinicie o servidor NFS:
 
 ```bash
 sudo /etc/init.d/nfs-kernel-server restart
+sudo /etc/init.d/nfs-kernel-server status
 ```
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/nfs-server-status.png)
 
 ## Passo 4 — Ajustando o Firewall no Servidor
 
@@ -77,6 +79,7 @@ Verifique a alteração:
 ```bash
 sudo ufw status
 ```
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/nfs-server-firewall.png)
 
 Você deve ver que o tráfego na porta 2049 está permitido apenas para o IP do cliente.
 
