@@ -4,7 +4,7 @@ O NFS (Network File System) é um protocolo de sistema de arquivos distribuído 
 
 Neste tutorial, você aprenderá a instalar os softwares necessários para habilitar a funcionalidade NFS no Ubuntu 22.04, configurar um servidor e cliente NFS, e montar o compartilhamento remoto.
 
-## Usando Cabo de Rede
+## Tutorial Usando Cabo
 
 ## Passo 1 — Instalando os Componentes Necessários
 
@@ -61,7 +61,7 @@ Adicione a seguinte linha para compartilhar o diretório, substituindo `192.168.
 Salve e feche o arquivo, e reinicie o servidor NFS:
 
 ```bash
-sudo systemctl restart nfs-kernel-server
+sudo /etc/init.d/nfs-kernel-server restart
 ```
 
 ## Passo 4 — Ajustando o Firewall no Servidor
@@ -108,15 +108,47 @@ Para testar o acesso ao compartilhamento, escreva arquivos de diferentes tamanho
 
 Comando exemplo de cópia com status:
 
-
 ```bash
 sudo time rsync -avh --info=progress2 --stats arquivo-origem pasta-destino
 ```
 
+Agora altere esse comando de acordo com seus arquivos:
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file1MB /nfs/share
+```
 ![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-02.png)
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file10MB /nfs/share
+```
 ![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-03.png)
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file50MB /nfs/share
+```
 ![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-04.png)
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file100MB /nfs/share
+```
 ![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-05.png)
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file1GB /nfs/share
+```
 ![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-06.png)
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file5GB /nfs/share
+```
 ![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-07.png)
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file10GB /nfs/share
+```
 ![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-08.png)
+
+## Tutorial Usando Wi-fi
+
+
