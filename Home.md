@@ -112,7 +112,7 @@ Comando exemplo de cópia com status:
 sudo time rsync -avh --info=progress2 --stats arquivo-origem pasta-destino
 ```
 
-Agora altere esse comando de acordo com seus arquivos:
+Copiando arquivos do cliente para o servidor com status:
 
 ```bash
 sudo time rsync -avh --info=progress2 --stats ./file1MB /nfs/share
@@ -150,5 +150,68 @@ sudo time rsync -avh --info=progress2 --stats ./file10GB /nfs/share
 ![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-08.png)
 
 ## Tutorial Usando Wi-fi
+
+Repita o processo feito com cabo, fazendo algumas alterações.
+
+### No Servidor
+
+Alterar o novo endereço IP do cliente no arquivo /etc/exports:
+
+```bash
+/var/nfs/share    192.168.1.138(rw,sync,no_subtree_check)
+```
+
+Alterar o UFW para permitir o tráfego NFS na porta 2049 a partir do novo IP do cliente:
+
+```bash
+sudo ufw allow from 192.168.1.138 to any port nfs
+```
+
+### No Cliente
+
+Criaremos um novo diretório para nossa montagem no cliente:
+
+```bash
+sudo mkdir -p /nfs/share2
+```
+
+Vamos montar o compartilhamento usando o novo endereço IP do nosso servidor:
+
+```bash
+sudo mount 192.168.1.141:/var/nfs/share /nfs/share2
+```
+
+Copiando arquivos do cliente para o servidor com status:
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file1MB /nfs/share2
+```
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-09.png)
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file10MB /nfs/share2
+```
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-10.png)
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file50MB /nfs/share2
+```
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-11.png)
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file100MB /nfs/share2
+```
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-12.png)
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file1GB /nfs/share2
+```
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-13.png)
+
+```bash
+sudo time rsync -avh --info=progress2 --stats ./file5GB /nfs/share2
+```
+![](https://github.com/adrianmouzinho/nfs-tutorial/blob/main/.github/cliente-14.png)
+
 
 
